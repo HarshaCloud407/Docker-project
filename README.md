@@ -59,3 +59,48 @@ newgrp docker
 ```
 docker --version
 ```
+14. Download the SonarQube Docker image
+
+```
+docker pull sonarqube:lts-community
+```
+15. Create and run the SonarQube container
+
+```
+sudo docker run -d --name sonar \
+  --restart unless-stopped \
+  -p 9000:9000 \
+  sonarqube:lts-community
+```
+-----------Docker-Trouble Shooting Commands--------------
+1. docker remove images.
+
+```
+docker rmi sonarqube:lts-community
+```
+2. docker stop container.
+
+```
+docker stop sonar
+```
+3. Stop and remove all containers.
+```
+docker rm -f $(docker ps -aq)
+```
+4. Remove all Docker images
+```
+docker rmi -f $(docker images -aq)
+```
+5. Remove unused Docker volumes
+```
+docker volume prune -f
+```
+6. Remove unused Docker networks
+```
+docker network prune -f
+```
+7.Delete everything in one command
+```
+docker system prune -a --volumes
+```
+Removes all stopped containers, unused networks, all unused images, and unused volumes. Add -f to skip the confirmation prompt.
