@@ -99,8 +99,82 @@ docker volume prune -f
 ```
 docker network prune -f
 ```
-7.Delete everything in one command
+7. Delete everything in one command
 ```
 docker system prune -a --volumes
 ```
 Removes all stopped containers, unused networks, all unused images, and unused volumes. Add -f to skip the confirmation prompt.
+1. Access the Nginx Container
+```
+docker exec -it nginx sh
+```
+2. Navigate to the Nginx HTML Directory
+```
+cd /usr/share/nginx/html
+```
+3. List Files
+```
+ls
+```
+4. Remove the Existing HTML File
+```
+rm -rf index.html
+```
+5. Create a New HTML Page
+
+```
+echo "<h1> Welcome to Learn Devops </h1>" > index.html
+```
+6. Exit from the Container
+```
+exit
+```
+7. Build a Docker Image
+```
+docker build -t hari123456/catalogue:1.0.0 .
+```
+8. Tag an Existing Docker Image
+```
+docker tag hari123456/catalogue:1.0.0 hariprasad123456/catalogue:1.0.0
+```
+9. Login to Docker Hub
+```
+docker login -u hariprasad123456
+```
+10. Push the Docker Image to Docker Hub
+```
+docker push hariprasad123456/catalogue:1.0.0
+```
+11. Run a Docker Container
+```
+docker run -d --name catalogue -p 8080:8080 hariprasad123456/catalogue:1.0.0
+```
+12. Check Running Containers
+```
+docker ps
+```
+13. Check Container Logs
+```
+docker logs catalogue
+```
+14. Inspect Container Details
+```
+docker inspect catalogue
+```
+15. Access container
+```
+Public Ip:Port Number
+```
+16. Stop a Running Docker Container
+```
+docker stop catalogue
+```
+17. Remove a Docker Container
+```
+docker rm catalogue
+```
+18. Force Remove a Running Container
+```
+docker rm -f catalogue
+```
+
